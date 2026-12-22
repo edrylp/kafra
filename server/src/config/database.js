@@ -1,5 +1,7 @@
 import mongoose from "mongoose";
 
+mongoose.set("sanitizeFilter", true);
+
 let connection = null;
 
 const connectDatabase = async () => {
