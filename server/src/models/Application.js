@@ -13,7 +13,8 @@ export const STATUSES = [
   "Applied",
   "Interviewing",
   "Offer",
-  "Rejected",
+  "Offer Declined",
+  "Not Selected",
   "Withdrawn",
 ];
 export const APPLICATION_METHODS = [
