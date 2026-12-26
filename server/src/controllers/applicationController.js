@@ -117,3 +117,21 @@ export const createApplication = async (req, res, next) => {
     next(err);
   }
 };
+
+export const getApplications = async (req, res, next) => {
+  try {
+    const userId = req.user?.id;
+
+    const applications = await Application.find({ userId }).sort({
+      dateApplied: -1,
+      _id: -1,
+    });
+
+    return res.status(200).json({
+      success: true,
+      data: applications,
+    });
+  } catch (err) {
+    next(err);
+  }
+};
