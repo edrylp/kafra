@@ -77,6 +77,9 @@ const applicationSchema = new mongoose.Schema(
     jobLink: {
       type: String,
       trim: true,
+      default: null,
+      // Normalize blank strings to null on both create and edit
+      set: (value) => (typeof value === "string" && value.trim() === "" ? null : value),
       validate: {
         validator: (value) => {
           if (!value) return true;
@@ -109,6 +112,6 @@ const applicationSchema = new mongoose.Schema(
   { timestamps: true, toJSON: { versionKey: false } },
 );
 
-applicationSchema.index({ userId: 1, dateApplied: -1 });
+applicationSchema.index({ userId: 1, dateApplied: -1, _id: -1 });
 
 export default mongoose.model("Application", applicationSchema);

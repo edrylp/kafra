@@ -8,6 +8,13 @@ const startServer = async () => {
   try {
     await connectDatabase();
 
+    if (!process.env.JWT_SECRET_KEY) {
+      throw new Error("JWT_SECRET_KEY is not defined");
+    }
+    if (!process.env.JWT_EXPIRES_IN) {
+      throw new Error("JWT_EXPIRES_IN is not defined");
+    }
+
     app.listen(PORT, () => {
       console.log(`Kafra API running on port ${PORT}`);
     });

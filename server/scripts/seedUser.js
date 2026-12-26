@@ -25,15 +25,15 @@ const seedUser = async () => {
 
   try {
     await User.create({
-      email: USER_EMAIL,
+      email,
       password: USER_PASSWORD,
     });
     console.log("Account created!");
   } catch (err) {
     if (err.code === 11000) {
-      console.log("Username already taken. Nothing created.");
+      console.log("An account with this email already exists. Nothing created.");
       return;
-    }a
+    }
     throw err;
   }
 };

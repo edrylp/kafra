@@ -1,9 +1,4 @@
 import Application from "../models/Application.js";
-import {
-  STATUSES,
-  SOURCES,
-  APPLICATION_METHODS,
-} from "../models/Application.js";
 
 export const createApplication = async (req, res, next) => {
   try {
@@ -18,95 +13,19 @@ export const createApplication = async (req, res, next) => {
       hasCoverLetter,
       applicationMethod,
       notes,
-    } = req.body;
-
-    if (!companyName?.trim() || !position?.trim() || !dateApplied?.trim()) {
-      return res.status(400).json({
-        success: false,
-        message: "Company name, position, and date applied are required",
-      });
-    }
-
-    if (status !== undefined && !STATUSES.includes(status)) {
-      return res.status(400).json({
-        success: false,
-        message: `Status must be one of: ${STATUSES.join(", ")}.`,
-      });
-    }
-
-    if (source !== undefined && !SOURCES.includes(source)) {
-      return res.status(400).json({
-        success: false,
-        message: `Source must be one of: ${SOURCES.join(", ")}.`,
-      });
-    }
-
-    if (hasCoverLetter !== undefined && typeof hasCoverLetter !== "boolean") {
-      return res.status(400).json({
-        success: false,
-        message: "Cover letter value must be a boolean.",
-      });
-    }
-
-    if (
-      applicationMethod !== undefined &&
-      !APPLICATION_METHODS.includes(applicationMethod)
-    ) {
-      return res.status(400).json({
-        success: false,
-        message: `Application method must be one of: ${APPLICATION_METHODS.join(", ")}.`,
-      });
-    }
-
-    const dateRegex = /^\d{4}-\d{2}-\d{2}$/;
-    if (!dateRegex.test(dateApplied.trim())) {
-      return res.status(400).json({
-        success: false,
-        message: "Date applied must be in YYYY-MM-DD format.",
-      });
-    }
-    const [year, month, day] = dateApplied.trim().split("-").map(Number);
-    const parsed = new Date(Date.UTC(year, month - 1, day));
-    if (
-      parsed.getUTCFullYear() !== year ||
-      parsed.getUTCMonth() !== month - 1 ||
-      parsed.getUTCDate() !== day
-    ) {
-      return res.status(400).json({
-        success: false,
-        message: "Date applied must be a valid calendar date.",
-      });
-    }
-
-    if (jobLink !== undefined && jobLink !== "") {
-      try {
-        new URL(jobLink);
-      } catch {
-        return res.status(400).json({
-          success: false,
-          message: "Job link must be a valid URL.",
-        });
-      }
-    }
-
-    const normalizedJobLink =
-      typeof jobLink === "string" && jobLink.trim() !== ""
-        ? jobLink.trim()
-        : null;
-
-    const normalizedNotes = typeof notes === "string" ? notes.trim() : "";
+    } = req.validated.body;
 
     const newApplication = await Application.create({
       userId,
-      companyName: companyName.trim(),
-      position: position.trim(),
+      companyName,
+      position,
       status,
-      dateApplied: dateApplied.trim(),
+      dateApplied,
       source,
-      jobLink: normalizedJobLink,
+      jobLink,
       hasCoverLetter,
       applicationMethod,
-      notes: normalizedNotes,
+      notes,
     });
 
     return res.status(201).json({
@@ -139,19 +58,7 @@ export const getApplications = async (req, res, next) => {
 export const editApplication = async (req, res, next) => {
   try {
     const userId = req.user?.id;
-    if (!userId) {
-      return res.status(401).json({
-        success: false,
-        message: "Not authorized",
-      });
-    }
-    const updates = req.body;
-    if (!updates || typeof updates !== "object" || Array.isArray(updates)) {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid request body",
-      });
-    }
+    const updates = req.validated.body;
 
     if (Object.keys(updates).length === 0) {
       return res.status(400).json({ success: false, message: "No fields to update" });
