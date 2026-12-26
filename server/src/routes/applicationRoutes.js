@@ -4,17 +4,39 @@ import {
   createApplication,
   getApplications,
   editApplication,
+  getOneApplication,
 } from "../controllers/applicationController.js";
 import validate from "../middleware/validate.js";
-import { createApplicationValidator, updateApplicationValidator } from "../validators/applicationValidators.js";
+import {
+  createApplicationValidator,
+  updateApplicationValidator,
+} from "../validators/applicationValidators.js";
 import { idParamValidator } from "../validators/commonValidators.js";
 
 const router = express.Router();
 
-router.post("/", protect, validate(createApplicationValidator), createApplication);
+router.post(
+  "/",
+  protect,
+  validate(createApplicationValidator),
+  createApplication,
+);
 
 router.get("/", protect, getApplications);
 
-router.patch("/:id", protect, validate(idParamValidator, "params"), validate(updateApplicationValidator), editApplication);
+router.get(
+  "/:id",
+  protect,
+  validate(idParamValidator, "params"),
+  getOneApplication,
+);
+
+router.patch(
+  "/:id",
+  protect,
+  validate(idParamValidator, "params"),
+  validate(updateApplicationValidator),
+  editApplication,
+);
 
 export default router;
