@@ -9,7 +9,7 @@ const generateToken = (userId) => {
 
 export const login = async (req, res, next) => {
   try {
-    const { email, password } = req.body;
+    const { email, password } = req.validated.body;
 
     const user = await User.findOne({ email }).select("+password");
 
