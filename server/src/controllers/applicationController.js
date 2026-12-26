@@ -135,3 +135,48 @@ export const getApplications = async (req, res, next) => {
     next(err);
   }
 };
+
+export const editApplication = async (req, res, next) => {
+  try {
+    const userId = req.user?.id;
+    if (!userId) {
+      return res.status(401).json({
+        success: false,
+        message: "Not authorized",
+      });
+    }
+    const updates = req.body;
+    if (!updates || typeof updates !== "object" || Array.isArray(updates)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid request body",
+      });
+    }
+
+    if (Object.keys(updates).length === 0) {
+      return res.status(400).json({ success: false, message: "No fields to update" });
+    }
+
+    const application = await Application.findOne({
+      _id: req.params?.id,
+      userId,
+    });
+
+    if (!application) {
+      return res.status(404).json({
+        success: false,
+        message: "Application not found",
+      });
+    }
+
+    Object.assign(application, updates);
+    await application.save();
+
+    return res.status(200).json({
+      success: true,
+      data: application,
+    });
+  } catch (err) {
+    next(err);
+  }
+};
