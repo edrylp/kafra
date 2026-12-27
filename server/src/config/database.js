@@ -5,7 +5,7 @@ mongoose.set("sanitizeFilter", true);
 let connection = null;
 
 const connectDatabase = async () => {
-  if (connection) {
+  if (connection && mongoose.connection.readyState === 1) {
     return connection;
   }
 
