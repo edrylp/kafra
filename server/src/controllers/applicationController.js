@@ -114,3 +114,30 @@ export const getOneApplication = async (req, res, next) => {
     next(err);
   }
 };
+
+export const deleteApplication = async (req, res, next) => {
+  try {
+    const userId = req.user?.id;
+
+    const application = await Application.findOne({
+      _id: req.params?.id,
+      userId,
+    });
+
+    if (!application) {
+      return res.status(404).json({
+        success: false,
+        message: "Application not found",
+      });
+    }
+
+    await application.deleteOne();
+
+    return res.status(200).json({
+      success: true,
+      data: { message: "Successfully deleted" },
+    });
+  } catch (err) {
+    next(err);
+  }
+};

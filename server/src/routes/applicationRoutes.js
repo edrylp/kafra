@@ -5,6 +5,7 @@ import {
   getApplications,
   editApplication,
   getOneApplication,
+  deleteApplication,
 } from "../controllers/applicationController.js";
 import validate from "../middleware/validate.js";
 import {
@@ -37,6 +38,13 @@ router.patch(
   validate(idParamValidator, "params"),
   validate(updateApplicationValidator),
   editApplication,
+);
+
+router.delete(
+  "/:id",
+  protect,
+  validate(idParamValidator, "params"),
+  deleteApplication,
 );
 
 export default router;
