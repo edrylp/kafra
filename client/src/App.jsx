@@ -1,5 +1,42 @@
+import { BrowserRouter, Routes, Route } from "react-router";
+import AuthLayout from "./layouts/AuthLayout";
+import Layout from "./layouts/Layout";
+import Login from "./pages/Login";
+import ProtectedRoute from "./components/ProtectedRoute";
+import Placeholder from "./components/Placeholder";
+
 const App = () => {
-  return <h1>Kafra</h1>;
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route element={<AuthLayout />}>
+          <Route path="/login" element={<Login />} />
+        </Route>
+
+        <Route element={<Layout />}>
+          <Route element={<ProtectedRoute />}>
+            <Route path="/" element={<Placeholder name="Homepage" />} />
+            <Route
+              path="/applications"
+              element={<Placeholder name="My Applications" />}
+            />
+            <Route
+              path="/applications/new"
+              element={<Placeholder name="Create Application" />}
+            />
+            <Route
+              path="/applications/:id"
+              element={<Placeholder name="View Application" />}
+            />
+            <Route
+              path="/applications/:id/edit"
+              element={<Placeholder name="Edit Application" />}
+            />
+          </Route>
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  );
 };
 
 export default App;
