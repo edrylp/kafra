@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from "react-router";
 import AuthLayout from "./layouts/AuthLayout";
 import Layout from "./layouts/Layout";
 import Login from "./pages/Login";
+import Home from "./pages/Home";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Placeholder from "./components/Placeholder";
 
@@ -15,7 +16,7 @@ const App = () => {
 
         <Route element={<Layout />}>
           <Route element={<ProtectedRoute />}>
-            <Route path="/" element={<Placeholder name="Homepage" />} />
+            <Route path="/" element={<Home />} />
             <Route
               path="/applications"
               element={<Placeholder name="My Applications" />}
