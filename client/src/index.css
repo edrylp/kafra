@@ -6,9 +6,14 @@
   --font-outfit: "Outfit", sans-serif;
 
   --color-canvas: #02050e;
+  --color-hover: #0d1326;
+  --color-rule: #1e2942;
+  --color-ink: #f1f5f9;
+  --color-muted: #94a3b8;
 }
 
 body {
   font-family: var(--font-outfit);
   background-color: var(--color-canvas);
+  color: var(--color-ink);
 }
