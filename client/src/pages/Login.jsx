@@ -32,7 +32,7 @@ const Login = () => {
   };
 
   return (
-    <div className="grid w-full max-w-xl grid-cols-1 overflow-hidden bg-[#0d1326] rounded-2xl
+    <div className="grid w-full max-w-xl grid-cols-1 overflow-hidden bg-hover rounded-2xl
     shadow-[0_0_24px_rgba(56,130,246,0.14)]">
       <div className="flex flex-col justify-center p-8 md:p-12">
         <div className="mb-6">
