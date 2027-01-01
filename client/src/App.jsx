@@ -6,6 +6,7 @@ import Home from "./pages/Home";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Placeholder from "./components/Placeholder";
 import ApplicationDetails from "./pages/ApplicationDetails";
+import AddApplication from "./pages/AddApplication";
 
 const App = () => {
   return (
@@ -24,7 +25,7 @@ const App = () => {
             />
             <Route
               path="/applications/new"
-              element={<Placeholder name="Create Application" />}
+              element={<AddApplication />}
             />
             <Route
               path="/applications/:id"
