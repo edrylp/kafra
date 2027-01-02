@@ -1,21 +1,6 @@
-import { useState } from "react";
-import { useNavigate } from "react-router";
-import api from "../api/axios";
 import Input from "./Input";
 import Button from "./Button";
 import Select from "./Select";
-
-const INITIAL_VALUES = {
-  companyName: "",
-  position: "",
-  status: "",
-  dateApplied: "",
-  source: "",
-  jobLink: "",
-  hasCoverLetter: false,
-  applicationMethod: "",
-  notes: "",
-};
 
 const SOURCES = [
   "LinkedIn",
@@ -45,12 +30,17 @@ const APPLICATION_METHODS = [
   "Other",
 ];
 
-const ApplicationForm = () => {
-  const navigate = useNavigate();
-  const [values, setValues] = useState(INITIAL_VALUES);
-  const [error, setError] = useState("");
-  const [submitting, setSubmitting] = useState(false);
-
+const ApplicationForm = ({
+  onSubmit,
+  onReset,
+  values,
+  setValues,
+  error,
+  submitting,
+  submitLabel = "Save Application",
+  submittingLabel = "Saving...",
+  resetLabel = "Reset Form",
+}) => {
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
     setValues((prev) => ({
@@ -59,29 +49,10 @@ const ApplicationForm = () => {
     }));
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (submitting) return;
-    setError("");
-    setSubmitting(true);
-
-    try {
-      await api.post("/applications", values);
-      navigate("/", { replace: true });
-    } catch (err) {
-      setError(
-        err.response?.data?.message ??
-          "Something went wrong. Please try again.",
-      );
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
   return (
     <div>
       <form
-        onSubmit={handleSubmit}
+        onSubmit={onSubmit}
         className="p-4 md:p-8 space-y-4 bg-hover rounded-2xl
     shadow-[0_0_24px_rgba(56,130,246,0.14)]"
       >
@@ -198,16 +169,13 @@ const ApplicationForm = () => {
           <Button
             variant="ghost"
             className="border border-ink rounded-lg"
-            onClick={() => {
-              setValues(INITIAL_VALUES);
-              setError("");
-            }}
+            onClick={onReset}
             disabled={submitting}
           >
-            Reset Form
+            {resetLabel}
           </Button>
           <Button type="submit" disabled={submitting}>
-            {submitting ? "Adding..." : "Add Application"}
+            {submitting ? submittingLabel : submitLabel}
           </Button>
         </div>
       </form>

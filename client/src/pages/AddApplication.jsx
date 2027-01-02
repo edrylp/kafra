@@ -1,8 +1,35 @@
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
+import { useState } from "react";
 import { BsArrowLeft } from "react-icons/bs";
 import ApplicationForm from "../components/ApplicationForm";
+import api from "../api/axios";
+import { INITIAL_VALUES } from "../utils/applicationForm";
 
 const AddApplication = () => {
+  const navigate = useNavigate();
+  const [values, setValues] = useState(INITIAL_VALUES);
+  const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (submitting) return;
+    setError("");
+    setSubmitting(true);
+
+    try {
+      await api.post("/applications", values);
+      navigate("/", { replace: true });
+    } catch (err) {
+      setError(
+        err.response?.data?.message ??
+          "Something went wrong. Please try again.",
+      );
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   return (
     <div className="pb-16 pt-4 sm:pt-6">
       <nav aria-label="Breadcrumb" className="mb-8">
@@ -19,7 +46,17 @@ const AddApplication = () => {
         Add Application
       </h1>
 
-      <ApplicationForm />
+      <ApplicationForm
+        onSubmit={handleSubmit}
+        onReset={() => {
+          setValues(INITIAL_VALUES);
+          setError("");
+        }}
+        values={values}
+        setValues={setValues}
+        error={error}
+        submitting={submitting}
+      />
     </div>
   );
 };
