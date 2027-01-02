@@ -7,6 +7,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import Placeholder from "./components/Placeholder";
 import ApplicationDetails from "./pages/ApplicationDetails";
 import AddApplication from "./pages/AddApplication";
+import EditApplication from "./pages/EditApplication";
 
 const App = () => {
   return (
@@ -33,7 +34,7 @@ const App = () => {
             />
             <Route
               path="/applications/:id/edit"
-              element={<Placeholder name="Edit Application" />}
+              element={<EditApplication />}
             />
           </Route>
         </Route>

@@ -5,6 +5,7 @@ import EmptyState from "../components/EmptyState";
 import Button from "../components/Button";
 import ApplicationDetail from "../components/ApplicationDetail";
 import { BsArrowLeft } from "react-icons/bs";
+import Spinner from "../components/Spinner";
 
 const ApplicationDetails = () => {
   const { id } = useParams();
@@ -23,16 +24,22 @@ const ApplicationDetails = () => {
       try {
         setLoading(true);
         setError("");
+        setApplication(null);
         const res = await api.get(`/applications/${id}`);
         if (!cancelled) {
           setApplication(res.data?.data ?? null);
         }
       } catch (err) {
         if (!cancelled) {
-          setError(
-            err.response?.data?.message ??
-              "Could not load application. Check your connection and try again.",
-          );
+          if (err.response?.status === 404) {
+            setApplication(null);
+            setError("");
+          } else {
+            setError(
+              err.response?.data?.message ??
+                "Could not load application. Check your connection and try again.",
+            );
+          }
         }
       } finally {
         if (!cancelled) setLoading(false);
@@ -67,22 +74,23 @@ const ApplicationDetails = () => {
 
   const renderContent = () => {
     if (loading) {
-      return (
-        <p className="border-y border-rule py-12 text-center font-jakarta text-sm text-muted">
-          Loading application...
-        </p>
-      );
+      return <Spinner />;
     }
 
     if (error) {
       return (
         <EmptyState title="Something went wrong" description={error}>
-          <Button
-            variant="secondary"
-            onClick={() => setReloadKey((k) => k + 1)}
-          >
-            Try again
-          </Button>
+          <div className="flex gap-2 justify-center items-center">
+            <Button to="/" variant="primary">
+              <span>View Applications</span>
+            </Button>
+            <Button
+              variant="secondary"
+              onClick={() => setReloadKey((k) => k + 1)}
+            >
+              Try again
+            </Button>
+          </div>
         </EmptyState>
       );
     }
@@ -93,7 +101,7 @@ const ApplicationDetails = () => {
           title="Application not found"
           description="This application may have been removed or the link is incorrect."
         >
-          <Button to="/applications" variant="primary">
+          <Button to="/" variant="primary">
             <span>View Applications</span>
           </Button>
         </EmptyState>

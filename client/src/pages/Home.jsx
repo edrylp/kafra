@@ -4,6 +4,7 @@ import api from "../api/axios";
 import ApplicationTable from "../components/ApplicationTable";
 import EmptyState from "../components/EmptyState";
 import Button from "../components/Button";
+import Spinner from "../components/Spinner";
 
 const Home = () => {
   const [applications, setApplications] = useState([]);
@@ -45,9 +46,7 @@ const Home = () => {
   const renderContent = () => {
     if (loading) {
       return (
-        <p className="border-y border-rule py-12 text-center font-jakarta text-sm text-muted">
-          Loading applications...
-        </p>
+        <Spinner />
       );
     }
 
