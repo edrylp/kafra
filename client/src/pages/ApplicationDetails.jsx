@@ -5,6 +5,7 @@ import EmptyState from "../components/EmptyState";
 import Button from "../components/Button";
 import ApplicationDetail from "../components/ApplicationDetail";
 import { BsArrowLeft } from "react-icons/bs";
+import Spinner from "../components/Spinner";
 
 const ApplicationDetails = () => {
   const { id } = useParams();
@@ -67,11 +68,7 @@ const ApplicationDetails = () => {
 
   const renderContent = () => {
     if (loading) {
-      return (
-        <p className="border-y border-rule py-12 text-center font-jakarta text-sm text-muted">
-          Loading application...
-        </p>
-      );
+      return <Spinner />;
     }
 
     if (error) {
